@@ -8,6 +8,18 @@ import Home from "./pages/Home";
 import AncientWisdom from "./pages/AncientWisdom";
 import Tools from "./pages/Tools";
 import ArchetypeQuiz from "./pages/ArchetypeQuiz";
+import DreamJournal from "./pages/DreamJournal";
+import KnowledgeLibrary from "./pages/KnowledgeLibrary";
+import SynchronicityTracker from "./pages/SynchronicityTracker";
+import MeditationTimer from "./pages/MeditationTimer";
+import ConsciousnessJournal from "./pages/ConsciousnessJournal";
+import SacredGeometry from "./pages/SacredGeometry";
+import QuantumExperiments from "./pages/QuantumExperiments";
+import BrainwaveVisualizer from "./pages/BrainwaveVisualizer";
+import ConsciousnessTimeline from "./pages/ConsciousnessTimeline";
+import CollectiveMap from "./pages/CollectiveMap";
+import PendulumSimulation from "./pages/PendulumSimulation";
+import Dashboard from "./pages/Dashboard";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -17,7 +29,18 @@ function Router() {
       <Route path={"/ancient-wisdom"} component={AncientWisdom} />
       <Route path={"/tools"} component={Tools} />
       <Route path={"/tools/archetypes"} component={ArchetypeQuiz} />
-      <Route path={"/dashboard"} component={NotFound} />
+      <Route path={"/tools/dreams"} component={DreamJournal} />
+      <Route path={"/tools/library"} component={KnowledgeLibrary} />
+      <Route path={"/tools/synchronicity"} component={SynchronicityTracker} />
+      <Route path={"/tools/meditation"} component={MeditationTimer} />
+      <Route path={"/tools/journal"} component={ConsciousnessJournal} />
+      <Route path={"/tools/geometry"} component={SacredGeometry} />
+      <Route path={"/tools/quantum"} component={QuantumExperiments} />
+      <Route path={"/tools/brainwaves"} component={BrainwaveVisualizer} />
+      <Route path={"/tools/timeline"} component={ConsciousnessTimeline} />
+      <Route path={"/tools/map"} component={CollectiveMap} />
+      <Route path={"/tools/pendulum"} component={PendulumSimulation} />
+      <Route path={"/dashboard"} component={Dashboard} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

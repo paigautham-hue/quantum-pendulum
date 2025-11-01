@@ -313,6 +313,51 @@ export const appRouter = router({
       }),
   }),
 
+  // Dashboard
+  dashboard: router({
+    getInsights: protectedProcedure
+      .query(async ({ ctx }) => {
+        // Get stored insights from chat history or similar
+        const chatHistory = await db.getUserChatHistory(ctx.user.id);
+        const latestInsight = chatHistory.find(c => c.role === 'assistant' && c.content.includes('consciousness journey'));
+        return latestInsight?.content || null;
+      }),
+    
+    generateInsights: protectedProcedure
+      .mutation(async ({ ctx }) => {
+        const dreams = await db.getUserDreams(ctx.user.id);
+        const synchronicities = await db.getUserSynchronicities(ctx.user.id);
+        const journalEntries = await db.getUserJournal(ctx.user.id);
+        const archetypes = await db.getUserArchetypes(ctx.user.id);
+        const meditations = await db.getUserMeditations(ctx.user.id);
+
+        const response = await invokeLLM({
+          messages: [
+            {
+              role: "system",
+              content: "You are a consciousness evolution analyst. Synthesize all user data to provide comprehensive insights about their journey, patterns, growth areas, and archetype themes. Be specific and personalized."
+            },
+            {
+              role: "user",
+              content: `User has recorded:\n- ${dreams.length} dreams\n- ${synchronicities.length} synchronicities\n- ${journalEntries.length} journal entries\n- ${meditations.length} meditation sessions\n\nArchetype profile: ${archetypes.length > 0 ? JSON.stringify(archetypes[0]) : 'Not yet determined'}\n\nRecent dreams: ${dreams.slice(0, 3).map(d => d.content).join('\n\n')}\n\nRecent synchronicities: ${synchronicities.slice(0, 3).map(s => s.description).join('\n\n')}\n\nProvide comprehensive insights about their consciousness journey.`
+            }
+          ]
+        });
+
+        const insights = response.choices[0].message.content;
+        const insightsText = typeof insights === 'string' ? insights : JSON.stringify(insights);
+        
+        // Store insights in chat history
+        await db.createChatMessage({
+          userId: ctx.user.id,
+          role: 'assistant',
+          content: insightsText,
+        });
+
+        return insights;
+      }),
+  }),
+
   // Dashboard Insights
   insights: router({
     generateDashboard: protectedProcedure
