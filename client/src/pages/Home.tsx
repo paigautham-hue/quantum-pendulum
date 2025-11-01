@@ -11,9 +11,12 @@ import { ArrowDown, Brain, MessageCircle, Share2 } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { Streamdown } from "streamdown";
+import EnhancedPendulum from "@/components/EnhancedPendulum";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 export default function Home() {
-  const [, setLocation] = useLocation();
+  const [, navigate] = useLocation();
   const { isAuthenticated } = useAuth();
   const [shareOpen, setShareOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
@@ -44,13 +47,8 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden cosmic-bg">
-        {/* Animated pendulum overlay */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-64 h-64 opacity-60">
-          <div className="animate-pendulum">
-            <div className="w-1 h-32 bg-primary mx-auto"></div>
-            <div className="w-12 h-12 rounded-full bg-primary glow-gold mx-auto"></div>
-          </div>
-        </div>
+        {/* Enhanced Animated Pendulum */}
+        <EnhancedPendulum />
 
         {/* Content */}
         <div className="relative z-10 text-center max-w-4xl animate-fadeIn">
@@ -65,13 +63,13 @@ export default function Home() {
             <Button onClick={() => scrollToSection("jung")} size="lg" className="glow-gold">
               Begin Journey <ArrowDown className="ml-2" />
             </Button>
-            <Button onClick={() => setLocation("/tools")} size="lg" variant="outline">
+            <Button onClick={() => navigate("/tools")} size="lg" variant="outline">
               Explore Tools
             </Button>
-            <Button onClick={() => setLocation("/ancient-wisdom")} size="lg" variant="outline">
+            <Button onClick={() => navigate("/ancient-wisdom")} size="lg" variant="outline">
               Ancient Wisdom
             </Button>
-            <Button onClick={() => setLocation("/dashboard")} size="lg" variant="outline">
+            <Button onClick={() => navigate("/dashboard")} size="lg" variant="outline">
               <Brain className="mr-2" /> My Dashboard
             </Button>
           </div>
