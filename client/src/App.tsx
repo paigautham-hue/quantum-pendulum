@@ -5,12 +5,19 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import AncientWisdom from "./pages/AncientWisdom";
+import Tools from "./pages/Tools";
+import ArchetypeQuiz from "./pages/ArchetypeQuiz";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/ancient-wisdom"} component={AncientWisdom} />
+      <Route path={"/tools"} component={Tools} />
+      <Route path={"/tools/archetypes"} component={ArchetypeQuiz} />
+      <Route path={"/dashboard"} component={NotFound} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -27,7 +34,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider
-        defaultTheme="light"
+        defaultTheme="dark"
         // switchable
       >
         <TooltipProvider>
