@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import BooksAndConcepts from "./pages/BooksAndConcepts";
 import AncientWisdom from "./pages/AncientWisdom";
 import Tools from "./pages/Tools";
 import ArchetypeQuiz from "./pages/ArchetypeQuiz";
@@ -26,6 +27,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/books"} component={BooksAndConcepts} />
       <Route path={"/ancient-wisdom"} component={AncientWisdom} />
       <Route path={"/tools"} component={Tools} />
       <Route path={"/tools/archetypes"} component={ArchetypeQuiz} />

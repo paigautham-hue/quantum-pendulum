@@ -79,3 +79,18 @@
 - [x] Redesign Ancient Wisdom page with research findings
 - [x] Add visual enhancements and interactive elements
 - [x] Create comprehensive content sections
+
+## Phase 11: Book Research & Integration
+- [x] Deep research on "The Tao of Physics" by Fritjof Capra
+- [x] Deep research on "Stalking the Wild Pendulum" by Itzhak Bentov
+- [x] Create dedicated Books page with key concepts
+- [x] Design interactive visualizations for Bentov's consciousness mechanics
+- [x] Design interactive visualizations for Capra's physics-mysticism parallels
+- [x] Integrate Bentov's pendulum concepts into homepage animation
+- [x] Add Bentov's "Itzhak's Model" consciousness diagram
+- [x] Add Capra's bootstrap theory visualization
+- [x] Create animated cosmic egg/consciousness evolution diagram
+- [x] Add interactive wave mechanics demonstrations
+- [ ] Integrate concepts into Ancient Wisdom page
+- [ ] Integrate concepts into Tools pages where relevant
+- [x] Create stunning graphics and animations throughout

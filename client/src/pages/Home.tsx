@@ -69,6 +69,9 @@ export default function Home() {
             <Button onClick={() => navigate("/ancient-wisdom")} size="lg" variant="outline">
               Ancient Wisdom
             </Button>
+            <Button onClick={() => navigate("/books")} size="lg" variant="outline" className="border-primary/40">
+              Books & Concepts
+            </Button>
             <Button onClick={() => navigate("/dashboard")} size="lg" variant="outline">
               <Brain className="mr-2" /> My Dashboard
             </Button>
