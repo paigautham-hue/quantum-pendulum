@@ -12,6 +12,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Streamdown } from "streamdown";
 import EnhancedPendulum from "@/components/EnhancedPendulum";
+import PortfolioLink from "@/components/PortfolioLink";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -45,6 +46,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      {/* Portfolio Link */}
+      <PortfolioLink />
+
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden cosmic-bg">
         {/* Enhanced Animated Pendulum */}

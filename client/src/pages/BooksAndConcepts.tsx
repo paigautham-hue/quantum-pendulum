@@ -1,9 +1,10 @@
-import { useAuth } from "@/_core/hooks/useAuth";
+import PortfolioLink from "@/components/PortfolioLink";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowLeft, Book, Atom, Waves, Circle, Infinity, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 export default function BooksAndConcepts() {
   const { user } = useAuth();
@@ -11,6 +12,7 @@ export default function BooksAndConcepts() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <PortfolioLink />
       {/* Header */}
       <header className="border-b border-border/40 backdrop-blur-sm sticky top-0 z-50 bg-background/80">
         <div className="container mx-auto px-4 py-4">

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import PortfolioLink from "@/components/PortfolioLink";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Activity, Atom, BookOpen, Brain, Clock, Hexagon, Home, Map, Moon, PenTool, Sparkles, TrendingUp, Waves, Zap } from "lucide-react";
 import { useLocation } from "wouter";
@@ -107,6 +108,7 @@ export default function Tools() {
 
   return (
     <div className="min-h-screen cosmic-bg py-12 px-4">
+      <PortfolioLink />
       <div className="container max-w-7xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">

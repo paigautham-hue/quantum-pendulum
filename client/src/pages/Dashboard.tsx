@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import PortfolioLink from "@/components/PortfolioLink";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Home, BarChart3, Sparkles, Moon, Zap, PenTool, Clock } from "lucide-react";
 import { useState } from "react";
@@ -36,6 +37,7 @@ export default function Dashboard() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen cosmic-bg py-12 px-4">
+        <PortfolioLink />
         <div className="container max-w-4xl">
           <div className="flex items-center justify-between mb-8">
             <Button variant="outline" onClick={() => navigate("/")} size="sm">
@@ -70,6 +72,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen cosmic-bg py-12 px-4">
+      <PortfolioLink />
       <div className="container max-w-7xl">
         <div className="flex items-center justify-between mb-8">
           <Button variant="outline" onClick={() => navigate("/")} size="sm">

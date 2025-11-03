@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "wouter";
+import PortfolioLink from "@/components/PortfolioLink";
 import { ArrowLeft, Sparkles, Book, Atom, Infinity, Waves, Eye } from "lucide-react";
 
 export default function AncientWisdom() {
@@ -182,6 +183,7 @@ export default function AncientWisdom() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+      <PortfolioLink />
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/20 via-transparent to-transparent" />
