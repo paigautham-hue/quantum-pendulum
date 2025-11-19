@@ -76,6 +76,13 @@ export default function EnhancedPendulum() {
       // Calculate bob position
       const bobX = centerX + length * Math.sin(angleRef.current);
       const bobY = centerY + length * Math.cos(angleRef.current);
+      
+      // Validate bob position is finite
+      if (!isFinite(bobX) || !isFinite(bobY)) {
+        angleRef.current = Math.PI / 3; // Reset to default
+        velocityRef.current = 0;
+        return;
+      }
 
       // Add to trail
       trailRef.current.push({ x: bobX, y: bobY, alpha: 1 });
@@ -85,8 +92,14 @@ export default function EnhancedPendulum() {
 
       // Draw glowing trail
       trailRef.current.forEach((point, i) => {
+        // Validate point coordinates are finite
+        if (!isFinite(point.x) || !isFinite(point.y)) return;
+        
         const alpha = (i / trailRef.current.length) * 0.5;
         const size = (i / trailRef.current.length) * 8 + 2;
+        
+        // Ensure size is finite and positive
+        if (!isFinite(size) || size <= 0) return;
         
         ctx.beginPath();
         const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, size);
