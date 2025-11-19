@@ -108,10 +108,10 @@ export default function Home() {
           <div className="max-w-3xl w-full space-y-12">
             
             {/* Header Section */}
-            <div className="space-y-6">
+            <div className="space-y-8">
               {/* Eyebrow text - larger and more prominent */}
-              <div className="flex items-center gap-3 text-primary text-base font-medium tracking-widest uppercase">
-                <Atom className="w-5 h-5" />
+              <div className="flex items-center gap-3 text-primary text-lg lg:text-xl font-semibold tracking-widest uppercase pt-8">
+                <Atom className="w-6 h-6" />
                 <span>Where Science Meets Spirit</span>
               </div>
 
