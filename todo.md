@@ -116,3 +116,15 @@
 - [x] Update all URLs to https://soulprint.manus.space
 - [x] Update all text from "Soul Apps" to "SoulPrint"
 - [x] Verify all changes
+
+## Phase 15: Add Authentication UI
+- [x] Add login/logout button to homepage
+- [x] Show user profile when authenticated
+- [x] Integrate with existing auth system
+- [x] Match Split Canvas design aesthetic
+
+## Phase 16: UI Refinements
+- [x] Fix eyebrow text size (increased from text-sm to text-base)
+- [x] Improve eyebrow text color (changed from primary/60 to primary)
+- [x] Better icon sizing (w-4 to w-5)
+- [x] Improved letter spacing (tracking-wider to tracking-widest)

@@ -1,6 +1,9 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getLoginUrl } from "@/const";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 import EnhancedPendulum from "@/components/EnhancedPendulum";
 import PortfolioLink from "@/components/PortfolioLink";
 import { 
@@ -16,8 +19,14 @@ import {
 import { useLocation } from "wouter";
 
 export default function Home() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [, setLocation] = useLocation();
+  const logoutMutation = trpc.auth.logout.useMutation({
+    onSuccess: () => {
+      toast.success("Logged out successfully");
+      window.location.href = "/";
+    },
+  });
 
   const navigationCards = [
     {
@@ -54,6 +63,34 @@ export default function Home() {
     <div className="min-h-screen bg-[#000000] text-foreground overflow-hidden">
       <PortfolioLink />
       
+      {/* Auth Button - Top Right */}
+      <div className="fixed top-4 right-4 z-50">
+        {isAuthenticated ? (
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex flex-col items-end">
+              <span className="text-sm font-medium text-[#fafafa]">{user?.name || "User"}</span>
+              <span className="text-xs text-[#a0a0a0]">{user?.email}</span>
+            </div>
+            <Button
+              onClick={() => logoutMutation.mutate()}
+              variant="outline"
+              size="sm"
+              className="bg-card/80 backdrop-blur-sm border-primary/30 hover:border-primary/60 hover:bg-card/90"
+            >
+              Logout
+            </Button>
+          </div>
+        ) : (
+          <Button
+            onClick={() => window.location.href = getLoginUrl()}
+            className="bg-primary hover:bg-primary/90 text-black font-medium"
+            size="sm"
+          >
+            Login
+          </Button>
+        )}
+      </div>
+      
       {/* Split Canvas Layout */}
       <div className="flex flex-col lg:flex-row min-h-screen">
         
@@ -72,9 +109,9 @@ export default function Home() {
             
             {/* Header Section */}
             <div className="space-y-6">
-              {/* Small eyebrow text */}
-              <div className="flex items-center gap-2 text-primary/60 text-sm font-medium tracking-wider uppercase">
-                <Atom className="w-4 h-4" />
+              {/* Eyebrow text - larger and more prominent */}
+              <div className="flex items-center gap-3 text-primary text-base font-medium tracking-widest uppercase">
+                <Atom className="w-5 h-5" />
                 <span>Where Science Meets Spirit</span>
               </div>
 
